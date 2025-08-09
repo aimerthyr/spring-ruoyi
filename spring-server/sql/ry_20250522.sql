@@ -1,3 +1,8 @@
+-- 设置字符集和排序规则
+SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci;
+SET CHARACTER SET utf8mb4;
+SET collation_connection = utf8mb4_unicode_ci;
+
 -- ----------------------------
 -- 1、部门表
 -- ----------------------------
