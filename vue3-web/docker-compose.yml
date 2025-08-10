@@ -1,0 +1,12 @@
+services:
+  vue3-web:
+    build: .
+    ports:
+      - "80:80"
+    restart: unless-stopped
+    networks:
+      - ruoyi-net
+
+networks:
+  ruoyi-net:
+    external: true

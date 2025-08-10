@@ -16,6 +16,8 @@ services:
       timeout: 20s
       retries: 10
       interval: 10s
+    networks:
+      - ruoyi-net
 
   ruoyi-redis:
     image: redis:6.2-alpine
@@ -29,6 +31,8 @@ services:
       timeout: 3s
       retries: 5
       interval: 5s
+    networks:
+      - ruoyi-net
 
   ruoyi-admin:
     build: .
@@ -54,8 +58,15 @@ services:
       retries: 5
       interval: 30s
       start_period: 60s
+    networks:
+      - ruoyi-net
 
 volumes:
   mysql-data:
   redis-data:
   upload-data:
+
+networks:
+  ruoyi-net:
+    # 使用外部已创建的网络
+    external: true
